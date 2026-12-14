@@ -1,0 +1,14 @@
+venv/
+.venv/
+.myVenv/
+.vscode/
+.winVenv/
+.linVenv/
+
+__pycache__/
+*.py[cod]
+*.pyc
+.env
+*.log
+RAG-SYSTEM-DESIGN/data/processed/*.db
+.streamlit/secrets.toml
