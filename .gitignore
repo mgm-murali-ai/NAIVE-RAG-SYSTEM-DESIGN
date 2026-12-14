@@ -10,5 +10,5 @@ __pycache__/
 *.pyc
 .env
 *.log
-RAG-SYSTEM-DESIGN/data/processed/*.db
+data/processed/*.db
 .streamlit/secrets.toml

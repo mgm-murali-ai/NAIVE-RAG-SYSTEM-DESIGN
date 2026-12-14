@@ -1,12 +1,21 @@
-# 🤖 MAXPRIME AI Knowledge Assistant
+# 🤖 Naive RAG System Design
 
-A small Retrieval-Augmented Generation (RAG) app. Upload TXT, PDF or DOCX files and ask questions about them in a Streamlit web page. This is a learning prototype, not a production system.
+A basic ("naive") Retrieval-Augmented Generation (RAG) system, built as the **MAXPRIME AI Knowledge Assistant**. Upload TXT, PDF or DOCX files and ask questions about them in a Streamlit web page. This is a learning prototype, not a production system.
+
+It is called naive because each question goes through one retrieval step and one answer step, with no query rewriting or re-ranking.
 
 ## 🔍 How it works
 
-```text
-Upload -> extract text -> split into chunks -> embeddings -> SQLite
-Question -> hybrid retrieval -> prompt with context -> LLM answer
+```mermaid
+flowchart LR
+    subgraph Indexing
+        A[TXT / PDF / DOCX] --> B[Extract text] --> C[Split into chunks] --> D[Create embeddings]
+    end
+    D --> E[(SQLite)]
+    subgraph Answering
+        F[Question] --> G[Hybrid retrieval] --> H[Prompt with context] --> I[LLM] --> J[Answer]
+    end
+    E --> G
 ```
 
 | Step | Details |
@@ -20,7 +29,7 @@ Question -> hybrid retrieval -> prompt with context -> LLM answer
 ## 📁 Project layout
 
 ```text
-RAG-WORKSHOP/
+NAIVE-RAG-SYSTEM-DESIGN/
 ├── streamlit_app.py            # Web page
 ├── requirements.txt
 ├── app/
@@ -48,7 +57,17 @@ The embedding model is downloaded automatically on first use, so the first run n
 
 ## 🚀 Setup
 
-Run these from the project folder.
+Get the code:
+
+```bash
+git clone https://github.com/mgm-murali-ai/NAIVE-RAG-SYSTEM-DESIGN.git
+```
+
+```bash
+cd NAIVE-RAG-SYSTEM-DESIGN
+```
+
+Then run the commands below from the project folder.
 
 ### Windows (PowerShell)
 
