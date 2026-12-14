@@ -1,23 +1,3 @@
-# import os
-# import ollama
-
-
-# EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")
-
-# def generate_embeddings(texts):
-#     if not texts:
-#         return []
-#     try:
-#         response = ollama.embed(model=EMBED_MODEL, input=list(texts))
-#     except ollama.ResponseError as exc:
-#         if exc.status_code == 404:
-#             raise ValueError(
-#                 f"Embedding model '{EMBED_MODEL}' is not installed. "
-#                 f"Run: ollama pull {EMBED_MODEL}"
-#             ) from exc
-#         raise
-#     return response["embeddings"]
-
 
 import os
 from functools import lru_cache
